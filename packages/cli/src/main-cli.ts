@@ -950,6 +950,12 @@ export async function runMainCli(args: string[]): Promise<void> {
 			pi,
 		);
 	};
+	// Pi fetches the latest fd and ripgrep without a digest check when they are missing.
+	const { ensureSearchTools } = await import("./search-tools.js");
+	await ensureSearchTools({
+		binDir: join(paths.agentDir, "bin"),
+		offline: flags.offline || /^(?:1|true|yes)$/iu.test(process.env.PI_OFFLINE ?? ""),
+	});
 	try {
 		await withJouzuOutput(runPi, {
 			interactive: interactiveStartup,
