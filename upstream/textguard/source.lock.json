@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "repository": "https://github.com/shisa-ai/textguard-go",
   "baseCommit": "2e0dda937e1c2cb38713dd66659e9e3c3fb7693d",
-  "toolchain": "go1.27.3",
+  "toolchain": "go1.27.5",
   "protocol": 1,
   "policy": "default-trimmed-split-bundled-v1",
   "files": {

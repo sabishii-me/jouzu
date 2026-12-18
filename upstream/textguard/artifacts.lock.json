@@ -2,38 +2,38 @@
   "schemaVersion": 1,
   "protocol": 1,
   "policy": "default-trimmed-split-bundled-v1",
-  "sourceDigest": "e8716596fc3c1b89a6d015e478f3e8fa2173988be08ef095cb4d7d489008e371",
-  "toolchain": "go1.27.3",
+  "sourceDigest": "a741828837e6de60c8c3bb9ac3c4906fc08d93583f763f13b4eb28493a34210b",
+  "toolchain": "go1.27.5",
   "artifacts": {
     "linux-amd64": {
       "filename": "textguard-linux-amd64",
-      "sha256": "57ae1f4a0df2061c2c9e306a67a1035862eb1a185c35a69ec91c4576826a7df9",
+      "sha256": "2dbff33d842b4ab427fc2324f505de253490e1cf021a0309918e4589b36c36af",
       "bytes": 4243580
     },
     "linux-arm64": {
       "filename": "textguard-linux-arm64",
-      "sha256": "40cd07ca4b28eab501fe3fb7b0468d33fcf6af6b15915548303df5c444cc12ef",
+      "sha256": "2f86d43558fea1215c6c421dc318eaa71184404a28c5dfc9b4d5c27c4cbaec1f",
       "bytes": 4063356
     },
     "windows-amd64": {
       "filename": "textguard-windows-amd64.exe",
-      "sha256": "732579befd6112f003686e9f9c756727c0f0a816671946a002f38c5d9379ef4d",
-      "bytes": 4376576
+      "sha256": "51bf5b6e150cf5b34dada5665c1171a26c46882d41caca8db1ee50e57644083b",
+      "bytes": 4378624
     },
     "windows-arm64": {
       "filename": "textguard-windows-arm64.exe",
-      "sha256": "9317c31f3cc2b1e345280afbd649f27146c0ca9677450229e29036d29419b531",
-      "bytes": 4059136
+      "sha256": "bb7d9faf701829ef9d2ae605c70c688bc0f41df24b489350c9251f00f59881db",
+      "bytes": 4061184
     },
     "darwin-amd64": {
       "filename": "textguard-darwin-amd64",
-      "sha256": "802edcb86e977e4d683e045af77a479db799246185c9806ec73f5cd29bd72873",
-      "bytes": 4303280
+      "sha256": "7db542204fc87ef63377bc8d3bc5e3479a4825df5126a4444324054f4d166f65",
+      "bytes": 4307424
     },
     "darwin-arm64": {
       "filename": "textguard-darwin-arm64",
-      "sha256": "ae7f5e3cec0759d649e7a565300760d110d84b25578ef8bfdb3deff160928350",
-      "bytes": 4081058
+      "sha256": "86cecd6b6d97c250efb3ed2e5c2421996af452fd6cfde1ef106c1a082ec0f7db",
+      "bytes": 4081122
     }
   }
 }
