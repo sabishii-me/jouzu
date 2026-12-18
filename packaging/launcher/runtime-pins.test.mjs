@@ -19,7 +19,7 @@ test('launcher builders and installed-update requirements use the same qualified
   const pins = [...workflow.matchAll(/node-version: '([^']+)'/g)].map(match => match[1]);
   assert.ok(pins.length > 0, name);
   assert.deepEqual([...new Set(pins)], [NODE_VERSION], name);
-  if (['launcher-recipe', 'launcher-runtime'].includes(name)) assert.ok(workflow.includes(`pnpm@${PNPM_VERSION} --ignore-scripts`), name);
+  if (['launcher-recipe', 'launcher-runtime'].includes(name)) assert.match(workflow, new RegExp(`pnpm@${PNPM_VERSION.replaceAll('.', '\\.')}( npm@\\d+\\.\\d+\\.\\d+)? --ignore-scripts`), name);
  }
 });
 
