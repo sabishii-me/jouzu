@@ -10,8 +10,8 @@ test('launcher builders and installed-update requirements use the same qualified
  const bundle = read('./prepare-windows-bundle.ps1');
  assert.ok(bundle.includes(`$nodeVersion = '${NODE_VERSION}'`));
  assert.ok(bundle.includes(`$pnpmMetadata.version -ne '${PNPM_VERSION}'`));
- // Windows x64 ZIP: https://nodejs.org/dist/v24.22.1/SHASUMS256.txt
- assert.ok(bundle.includes("$nodeDigest = 'd2046d28c2c3dcd211ac5145c0bf30e2047ef9dfb306693c8c6e2eccd8b95fa5'"));
+ // Windows x64 ZIP: https://nodejs.org/dist/v24.24.0/SHASUMS256.txt
+ assert.ok(bundle.includes("$nodeDigest = '97cde0e6f2bfc44422cdb37ea507ca06f257b8bd70852ee532d44684e46561fc'"));
  assert.match(bundle, /\$record\[0\].*-ne \$nodeDigest/);
  assert.match(bundle, /Get-FileHash.*-ne \$nodeDigest/);
  for (const name of ['launcher-checks', 'launcher-feed-guard', 'launcher-recipe', 'launcher-runtime']) {
@@ -19,13 +19,13 @@ test('launcher builders and installed-update requirements use the same qualified
   const pins = [...workflow.matchAll(/node-version: '([^']+)'/g)].map(match => match[1]);
   assert.ok(pins.length > 0, name);
   assert.deepEqual([...new Set(pins)], [NODE_VERSION], name);
-  if (['launcher-recipe', 'launcher-runtime'].includes(name)) assert.ok(workflow.includes(`pnpm@${PNPM_VERSION} --ignore-scripts`), name);
+  if (['launcher-recipe', 'launcher-runtime'].includes(name)) assert.match(workflow, new RegExp(`pnpm@${PNPM_VERSION.replaceAll('.', '\\.')}( npm@\\d+\\.\\d+\\.\\d+)? --ignore-scripts`), name);
  }
 });
 
 test('bundled and downloaded PortableGit use the same stable release and SHA-256', () => {
- const url = 'https://github.com/git-for-windows/git/releases/download/v2.56.0.windows.2/PortableGit-2.56.0.2-64-bit.7z.exe';
- const digest = '075e158ef8e1f0ab80b347e245405d3eca735c2dc88fd8e032e137d0ca61f61b';
+ const url = 'https://github.com/git-for-windows/git/releases/download/v2.56.1.windows.2/PortableGit-2.56.1.2-64-bit.7z.exe';
+ const digest = '61c3b2828a05e801c8b0f70abfd6df3d8af8c25dfd117d96aadb28f6f326f391';
  for (const name of ['prepare-windows-bundle.ps1', 'git-environment.ps1']) {
   const script = read(name);
   assert.ok(script.includes(url), name);
@@ -34,14 +34,14 @@ test('bundled and downloaded PortableGit use the same stable release and SHA-256
  const git = read('./git-environment.ps1');
  assert.match(git, /Get-AuthenticodeSignature -LiteralPath \$archive/);
  assert.match(git, /CN=Johannes Schindelin/);
- assert.match(git, /\$preparedInfo\.git -ne 'git version 2\.56\.0\.windows\.2'/);
+ assert.match(git, /\$preparedInfo\.git -ne 'git version 2\.56\.1\.windows\.2'/);
 });
 
 test('Terminal remains on the qualified stable archive in build and install paths', () => {
  for (const name of ['prepare-windows-bundle.ps1', 'terminal-environment.ps1']) {
   const script = read(name);
-  assert.ok(script.includes("'1.25.2733.0'"));
-  assert.ok(script.includes('bf3ef2012f6c44d8340a4c58125acc9498d19b580f9890dc043cdf831852e796'));
+  assert.ok(script.includes("'1.25.3131.0'"));
+  assert.ok(script.includes('273d6f1502eca1b5bd95c43f5d4d7ec72cc503df340102f8659717e5bead3437'));
  }
 });
 

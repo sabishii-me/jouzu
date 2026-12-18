@@ -6,8 +6,8 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 [Console]::OutputEncoding = New-Object System.Text.UTF8Encoding($false)
-$version = '1.25.2733.0'
-$digest = 'bf3ef2012f6c44d8340a4c58125acc9498d19b580f9890dc043cdf831852e796'
+$version = '1.25.3131.0'
+$digest = '273d6f1502eca1b5bd95c43f5d4d7ec72cc503df340102f8659717e5bead3437'
 $parent = Join-Path $InstallRoot 'runtime\terminal'
 $installed = Join-Path $parent 'installed'
 $archive = Join-Path $parent 'WindowsTerminal.zip'
