@@ -37,6 +37,7 @@ import { createLabelPolicy } from "./label-policy.js";
 import { promptForLanguageChoice, saveLanguageChoice } from "./language-choice.js";
 import { createLanguageContractExtension } from "./language-contract.js";
 import { readProjectArtifactPolicy, resolveArtifactPolicy, resolveResponseLanguage } from "./language-settings.js";
+import { createLegacySessionMessagesExtension } from "./legacy-session-messages.js";
 import { type CatalogBundle, resolveCatalog, summarizeCatalog } from "./locale-catalog.js";
 import { catalogSupportStates } from "./locale-status.js";
 import { loadMetadata } from "./metadata.js";
@@ -833,6 +834,8 @@ export async function runMainCli(args: string[]): Promise<void> {
 			flowIngressFactory: async (context) =>
 				modelPicker.wrapSessionIngress(scrollbackSession.wrap(await flow?.flowIngressFactory(context))),
 			extensionFactories: [
+				// First, so every later handler and the first request read saved answers in today's shape.
+				createLegacySessionMessagesExtension(),
 				...classicHostBuiltinOverrides(
 					cua?.createCuaAttachment({
 						stateDir: paths.stateDir,
