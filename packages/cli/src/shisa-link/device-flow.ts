@@ -265,8 +265,8 @@ export type ShisaDevicePollResult<T> =
  * RFC 8628 device-flow poll loop with the same semantics as Pi's
  * pollOAuthDeviceCodeFlow (pi-ai auth/oauth/device-code), which is not part
  * of the pi-ai public export surface and therefore reimplemented here: a
- * `slow_down` outcome raises the interval (server interval when carried,
- * otherwise +5 s), polling stops at the expiry deadline, and only `complete`
+ * `slow_down` outcome adds at least 5 s to the current interval, even if the
+ * server repeats its initial interval. Polling stops at expiry; only `complete`
  * and `failed` settle the loop.
  */
 export async function pollShisaDeviceFlow<T>(options: {
@@ -294,12 +294,10 @@ export async function pollShisaDeviceFlow<T>(options: {
 		if (result.status === "complete") return result.value;
 		if (result.status === "failed") throw new Error(result.message);
 		if (result.status === "slow_down") {
-			intervalMs =
-				typeof result.intervalSeconds === "number" &&
-				Number.isFinite(result.intervalSeconds) &&
-				result.intervalSeconds > 0
-					? Math.max(MINIMUM_POLL_INTERVAL_MS, Math.floor(result.intervalSeconds * 1000))
-					: intervalMs + SLOW_DOWN_INCREMENT_SECONDS * 1000;
+			intervalMs += SLOW_DOWN_INCREMENT_SECONDS * 1000;
+			if (typeof result.intervalSeconds === "number" && Number.isFinite(result.intervalSeconds)) {
+				intervalMs = Math.max(intervalMs, Math.floor(result.intervalSeconds * 1000));
+			}
 		}
 		const remainingMs = deadline - Date.now();
 		if (remainingMs <= 0) break;

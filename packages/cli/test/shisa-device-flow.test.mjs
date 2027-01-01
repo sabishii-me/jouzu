@@ -235,7 +235,7 @@ test("poll loop: slow_down raises the interval and the timeout deadline holds", 
 		},
 		sleep,
 	});
-	assert.deepEqual(sleep.waits, [8000], "the raised interval is used for the next wait");
+	assert.deepEqual(sleep.waits, [10000], "a shorter server delay cannot override the cumulative increase");
 	await assert.rejects(
 		() =>
 			pollShisaDeviceFlow({
@@ -372,6 +372,22 @@ test("login surfaces the verification URL and code and never logs secret materia
 	assert.equal(ack.url, "https://gateway.test/device/link/ack");
 	assert.equal(ack.init.headers.authorization, "Bearer link-token-secret");
 });
+
+for (const [terminal, message] of [
+	["expired_token", /expired/i],
+	["access_denied", /declined/i],
+]) {
+	test(`login accumulates slow_down across pending responses until ${terminal}`, async () => {
+		const { deps, mock, sleep } = loginDeps();
+		mock.enqueue(jsonResponse(201, DEVICE_CODE_BODY));
+		for (const error of ["slow_down", "authorization_pending", "slow_down", "authorization_pending", terminal]) {
+			mock.enqueue(jsonResponse(400, { error, interval: 5 }));
+		}
+		await assert.rejects(loginShisaDeviceFlow(fakeCallbacks().callbacks, deps), message);
+		assert.deepEqual(sleep.waits, [10000, 10000, 15000, 15000]);
+		assert.equal(mock.calls.length, 6);
+	});
+}
 
 test("login falls back to the plain verification URI when no complete URL exists", async () => {
 	const { deps, mock } = loginDeps();
